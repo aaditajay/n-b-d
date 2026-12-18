@@ -896,3 +896,274 @@
     opacity: 0.85;
   }
 }
+
+/* ==========================================================================
+   LIVING TREE LIGHTS, SWINGING BULBS, BOKEH, SNOW DRIFTS & SHARP VIGNETTES
+   ========================================================================== */
+
+/* Living Twinkling Christmas Tree wrapper */
+.wl-living-tree {
+  position: relative;
+  display: inline-block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.wl-living-tree__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(ellipse 76% 86% at 50% 52%, black 56%, transparent 99%);
+  mask-image: radial-gradient(ellipse 76% 86% at 50% 52%, black 56%, transparent 99%);
+}
+
+.wl-living-tree__lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.wl-living-tree__orb {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: wl-bulb-pulse 2.2s ease-in-out infinite alternate;
+}
+
+/* Crisp un-washed-out tree medallion for cherry-burgundy JustYouSection */
+.just-you-tree-medallion {
+  margin-top: 2rem;
+  max-width: 270px;
+  border-radius: 999px 999px 22px 22px;
+  background: radial-gradient(circle at 50% 35%, #2c1324 0%, #190a15 100%);
+  border: 1px solid rgba(245, 223, 184, 0.34);
+  box-shadow: 0 26px 56px rgba(10, 2, 6, 0.45);
+  overflow: hidden;
+  padding: 0.75rem 0.5rem 0;
+}
+
+.just-you-living-tree {
+  width: 100%;
+}
+
+/* Full-vivid gift cluster vignette inside Pine InsecuritiesSection */
+.pine-gifts-frame {
+  width: clamp(210px, 24vw, 290px);
+  border-radius: 24px;
+  overflow: hidden;
+  background: #142a21;
+  border: 1px solid rgba(232, 199, 147, 0.36);
+  box-shadow: 0 26px 54px rgba(4, 12, 8, 0.48);
+  margin-top: 0.75rem;
+}
+
+.pine-gifts-sharp {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Jewel-sharp vintage ornaments medallion inside Cherry WishesSection */
+.cherry-ornaments-medallion {
+  width: clamp(220px, 25vw, 290px);
+  border-radius: 28px;
+  overflow: hidden;
+  background: #5a1228;
+  border: 1px solid rgba(245, 223, 184, 0.38);
+  box-shadow: 0 26px 56px rgba(18, 2, 8, 0.46);
+  margin: 0 auto 0.5rem;
+}
+
+.cherry-ornaments-sharp {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Rich Panoramic Snowy Village Horizon */
+.wl-village-banner.is-rich {
+  height: clamp(240px, 38vw, 440px);
+  opacity: 0.94;
+}
+
+.wl-village-banner.is-rich img {
+  opacity: 0.88;
+  object-position: 50% 74%;
+}
+
+.wl-village-banner.is-finale {
+  height: clamp(200px, 30vw, 340px);
+  opacity: 0.72;
+}
+
+.wl-village-banner.is-finale img {
+  opacity: 0.65;
+  object-position: 50% 78%;
+}
+
+.eve-living-tree {
+  width: clamp(220px, 28vw, 340px);
+  margin: 0 auto;
+}
+
+/* Final Moment flanking distant trees */
+.final-wl-tree {
+  position: absolute;
+  bottom: 2%;
+  width: clamp(130px, 20vw, 260px);
+  opacity: 0.52;
+  z-index: 2;
+}
+
+.final-wl-tree--left {
+  left: clamp(-28px, 2vw, 44px);
+}
+
+.final-wl-tree--right {
+  right: clamp(-28px, 2vw, 44px);
+  transform: scaleX(-1);
+}
+
+/* Corner Pine Branch Gouache Illustration */
+.wl-pine-corner {
+  position: absolute;
+  top: 0;
+  width: clamp(240px, 32vw, 420px);
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: lighten;
+  opacity: 0.78;
+  -webkit-mask-image: radial-gradient(ellipse 84% 78% at 24% 24%, black 42%, transparent 94%);
+  mask-image: radial-gradient(ellipse 84% 78% at 24% 24%, black 42%, transparent 94%);
+}
+
+.wl-pine-corner--left {
+  left: 0;
+}
+
+/* Organic Snow Drift Dividers */
+.wl-snow-drift {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: clamp(36px, 5.5vw, 72px);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.wl-snow-drift--bottom {
+  bottom: -1px;
+}
+
+.wl-snow-drift--top {
+  top: -1px;
+  transform: rotate(180deg);
+}
+
+/* Swinging Glass Bulbs Along Section Edges */
+.wl-edge-bulbs {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.wl-edge-bulb {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: wl-gentle-swing 4.8s ease-in-out infinite;
+}
+
+.wl-edge-bulb__wire {
+  width: 1.5px;
+  background: linear-gradient(180deg, rgba(245, 223, 184, 0.35), rgba(245, 223, 184, 0.85));
+}
+
+.wl-edge-bulb__cap {
+  width: 10px;
+  height: 5px;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(90deg, #b88b52, #f5dfb8, #b88b52);
+}
+
+.wl-edge-bulb__ball {
+  border-radius: 50%;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28), inset 3px 3px 8px rgba(255, 255, 255, 0.55);
+}
+
+.wl-edge-bulb__ball.is-rose {
+  background: radial-gradient(circle at 32% 28%, #ffd8e4, #e06d91 65%, #8f2144 100%);
+}
+.wl-edge-bulb__ball.is-gold {
+  background: radial-gradient(circle at 32% 28%, #fff6d9, #d9a962 65%, #7e5220 100%);
+}
+.wl-edge-bulb__ball.is-berry {
+  background: radial-gradient(circle at 32% 28%, #ffa6bc, #b01e44 65%, #520a1f 100%);
+}
+
+/* Ambient Floating Bokeh Layer */
+.wl-bokeh-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.wl-bokeh-orb {
+  position: absolute;
+  border-radius: 50%;
+  animation: wl-bokeh-drift 10s ease-in-out infinite alternate;
+}
+
+@keyframes wl-bokeh-drift {
+  0% {
+    transform: translate(0, 0) scale(0.95);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(18px, -22px) scale(1.12);
+    opacity: 1;
+  }
+}
+
+/* Extra Pinned Note in Notices Scrapbook */
+.wl-pinned-note {
+  margin-top: 1.25rem;
+  max-width: 240px;
+  margin-left: auto;
+  padding: 0.72rem 1.05rem;
+  border-radius: 14px;
+  font-family: var(--font-script);
+  font-size: 1.18rem;
+  line-height: 1.3;
+  color: var(--cherry);
+  transform: rotate(2.6deg);
+}
+
+@media (max-width: 900px) {
+  .wl-edge-bulbs {
+    display: none;
+  }
+  .final-wl-tree {
+    width: 112px;
+    opacity: 0.34;
+  }
+  .just-you-tree-medallion {
+    margin: 2rem auto 0;
+  }
+  .wl-pine-corner {
+    width: 190px;
+    opacity: 0.45;
+  }
+}

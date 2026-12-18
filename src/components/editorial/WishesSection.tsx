@@ -4,6 +4,9 @@ import { FairyLights } from '../christmas/FairyLights';
 import { InteractiveOrnaments } from '../christmas/InteractiveOrnaments';
 import { PineGarlandFrame } from '../wonderland/PineGarlandFrame';
 import { BulbToggleSwitch } from '../wonderland/WonderlandIcons';
+import { SwingingEdgeBulbs } from '../wonderland/SwingingEdgeBulbs';
+import { AmbientBokeh } from '../wonderland/AmbientBokeh';
+import { SnowDriftDivider } from '../wonderland/SnowDriftDivider';
 import { BlockRenderer } from './BlockRenderer';
 import { RevealBlock } from './RevealBlock';
 
@@ -24,7 +27,13 @@ export function WishesSection({ section }: WishesSectionProps) {
       }`}
       aria-label={section.name}
     >
-      {section.showDecorations && <PineGarlandFrame tone="dark" showBows />}
+      {section.showDecorations && (
+        <>
+          <PineGarlandFrame tone="dark" showBows />
+          <SwingingEdgeBulbs tone="gold" />
+          <AmbientBokeh />
+        </>
+      )}
       {section.showFairyLights && <FairyLights className="section-fairy-lights" />}
       {section.showDecorations && <div className="cherry-wishes__glow" aria-hidden="true" />}
 
@@ -53,19 +62,21 @@ export function WishesSection({ section }: WishesSectionProps) {
           {showOrnaments && (
             <RevealBlock className="cherry-wishes__ornaments" delay={0.2}>
               {section.showDecorations && (
-                <img
-                  src="/illustrations/vintage-ornaments.jpg"
-                  alt=""
-                  className="cherry-ornaments-illus wl-illus-ornaments wl-ornament-vignette"
-                  loading="lazy"
-                  aria-hidden="true"
-                />
+                <div className="cherry-ornaments-medallion">
+                  <img
+                    src="/illustrations/vintage-ornaments.jpg"
+                    alt="Illustrated vintage blush, gold, and ruby glass Christmas ornaments"
+                    className="cherry-ornaments-sharp"
+                    loading="lazy"
+                  />
+                </div>
               )}
               <InteractiveOrnaments hint={ornaments.hint} items={ornaments.items} />
             </RevealBlock>
           )}
         </div>
       </div>
+      <SnowDriftDivider color="rgba(32, 14, 27, 0.45)" />
     </section>
   );
 }

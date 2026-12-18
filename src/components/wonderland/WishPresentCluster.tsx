@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, X } from 'lucide-react';
+import { SparkleBurst } from './SparkleBurst';
 
 interface WishGift {
   id: string;
@@ -111,6 +112,7 @@ export function WishPresentCluster({ gifts = DEFAULT_WISH_GIFTS }: WishPresentCl
             transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
             role="status"
           >
+            <SparkleBurst triggerKey={burstKey} count={18} />
             <button
               type="button"
               className="wl-gift-reveal__close"

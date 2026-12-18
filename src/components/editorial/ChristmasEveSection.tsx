@@ -3,6 +3,8 @@ import { PHOTOS } from '../../data/assets';
 import { FairyLights } from '../christmas/FairyLights';
 import { SnowGlobe } from '../christmas/SnowGlobe';
 import { SantaSleighSky } from '../wonderland/SantaSleighSky';
+import { LivingChristmasTree } from '../wonderland/LivingChristmasTree';
+import { SnowDriftDivider } from '../wonderland/SnowDriftDivider';
 import { BlockRenderer } from './BlockRenderer';
 import { RevealBlock } from './RevealBlock';
 
@@ -27,11 +29,11 @@ export function ChristmasEveSection({ section }: ChristmasEveSectionProps) {
       {section.showDecorations && <div className="eve-section__glow" aria-hidden="true" />}
 
       {/* Panoramic Illustrated Snowy Christmas Eve Village Horizon */}
-      <div className="wl-village-banner" aria-hidden="true">
+      <div className="wl-village-banner is-rich" aria-hidden="true">
         <img src="/illustrations/snowy-village.jpg" alt="" loading="lazy" />
       </div>
 
-      <div className="section-inner" style={{ paddingBottom: 'clamp(4rem, 10vw, 8rem)' }}>
+      <div className="section-inner" style={{ paddingBottom: 'clamp(7rem, 15vw, 13rem)' }}>
         {section.kicker && (
           <RevealBlock className="kicker-row kicker-row--light">
             <span className="kicker-pill kicker-pill--gold">{section.kicker}</span>
@@ -50,13 +52,7 @@ export function ChristmasEveSection({ section }: ChristmasEveSectionProps) {
           {showGlobe && (
             <RevealBlock className="eve-globe-col" delay={0.18}>
               <div className="eve-scene-row">
-                <img
-                  src="/illustrations/christmas-tree.jpg"
-                  alt=""
-                  className="eve-tree-wrap wl-illus-tree wl-mask-soft"
-                  loading="lazy"
-                  aria-hidden="true"
-                />
+                <LivingChristmasTree className="eve-living-tree" />
                 <SnowGlobe
                   hint={globe.hint}
                   shakeLabel={globe.shakeLabel}
@@ -69,6 +65,7 @@ export function ChristmasEveSection({ section }: ChristmasEveSectionProps) {
           )}
         </div>
       </div>
+      <SnowDriftDivider color="rgba(255, 246, 241, 0.25)" />
     </section>
   );
 }

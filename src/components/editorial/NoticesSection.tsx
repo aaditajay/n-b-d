@@ -2,6 +2,8 @@ import type { SiteSection } from '../../types/content';
 import { FairyLights } from '../christmas/FairyLights';
 import { HangingPhotoFrame } from '../wonderland/HangingPhotoFrame';
 import { HandArrow, HollySprig } from '../wonderland/WonderlandIcons';
+import { SwingingEdgeBulbs } from '../wonderland/SwingingEdgeBulbs';
+import { SnowDriftDivider } from '../wonderland/SnowDriftDivider';
 import { BlockRenderer } from './BlockRenderer';
 import { RevealBlock } from './RevealBlock';
 
@@ -21,6 +23,7 @@ export function NoticesSection({ section }: NoticesSectionProps) {
       aria-label={section.name}
     >
       {section.showFairyLights && <FairyLights className="section-fairy-lights" />}
+      {section.showDecorations && <SwingingEdgeBulbs tone="rose" />}
 
       <div className="section-inner">
         {section.kicker && (
@@ -67,6 +70,11 @@ export function NoticesSection({ section }: NoticesSectionProps) {
                 sticker="kept this"
                 tilt="-2.4deg"
               />
+              {section.showDecorations && (
+                <div className="glass-surface glass-pink wl-pinned-note">
+                  <span>p.s. yes, I still smile every time I see this one.</span>
+                </div>
+              )}
             </div>
           )}
 
@@ -94,6 +102,7 @@ export function NoticesSection({ section }: NoticesSectionProps) {
           </div>
         </div>
       </div>
+      <SnowDriftDivider color="rgba(27, 58, 46, 0.14)" />
     </section>
   );
 }

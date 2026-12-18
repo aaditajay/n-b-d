@@ -8,6 +8,9 @@ import { WindOverlay } from './WindOverlay';
 import { FairyLights } from '../christmas/FairyLights';
 import { SantaSleighSky } from '../wonderland/SantaSleighSky';
 import { SparkleBurst } from '../wonderland/SparkleBurst';
+import { LivingChristmasTree } from '../wonderland/LivingChristmasTree';
+import { SwingingEdgeBulbs } from '../wonderland/SwingingEdgeBulbs';
+import { AmbientBokeh } from '../wonderland/AmbientBokeh';
 
 interface CakeOpeningProps {
   opening: SiteContent['opening'];
@@ -82,24 +85,16 @@ export function CakeOpening({ opening, onRevealComplete, reducedMotion }: CakeOp
       exit={{ opacity: 0, transition: { duration: 1.05, ease: [0.22, 1, 0.36, 1] } }}
     >
       <div className="cake-opening__atmosphere" aria-hidden="true" />
+      <AmbientBokeh />
       <SantaSleighSky showMoon showSanta={false} className="cake-opening__sky" />
       <div className="cake-star-halo" aria-hidden="true" />
       {opening.showFairyLights && <FairyLights className="cake-opening__lights" />}
+      <SwingingEdgeBulbs />
       <div className="cake-opening__grain" aria-hidden="true" />
 
-      {/* Illustrated flanking Christmas Eve trees */}
-      <img
-        src="/illustrations/christmas-tree.jpg"
-        alt=""
-        className="cake-wl-tree cake-wl-tree--left wl-illus-tree wl-mask-soft"
-        aria-hidden="true"
-      />
-      <img
-        src="/illustrations/christmas-tree.jpg"
-        alt=""
-        className="cake-wl-tree cake-wl-tree--right wl-illus-tree wl-mask-soft"
-        aria-hidden="true"
-      />
+      {/* Living twinkling flanking Christmas Eve trees */}
+      <LivingChristmasTree className="cake-wl-tree cake-wl-tree--left" />
+      <LivingChristmasTree className="cake-wl-tree cake-wl-tree--right" />
 
       <motion.header
         className="cake-opening__header"

@@ -5,6 +5,9 @@ import { FairyLights } from '../christmas/FairyLights';
 import { PineGarlandFrame } from '../wonderland/PineGarlandFrame';
 import { HangingPhotoFrame } from '../wonderland/HangingPhotoFrame';
 import { CandyCaneDoodle, HollySprig } from '../wonderland/WonderlandIcons';
+import { SwingingEdgeBulbs } from '../wonderland/SwingingEdgeBulbs';
+import { AmbientBokeh } from '../wonderland/AmbientBokeh';
+import { SnowDriftDivider } from '../wonderland/SnowDriftDivider';
 import { RevealBlock } from './RevealBlock';
 
 interface CoverSectionProps {
@@ -22,7 +25,13 @@ export function CoverSection({ section }: CoverSectionProps) {
       className={`xmas-section cover-blush theme-${section.themePreset}`}
       aria-label={section.name}
     >
-      {section.showDecorations && <PineGarlandFrame tone="light" showBows />}
+      {section.showDecorations && (
+        <>
+          <PineGarlandFrame tone="light" showBows />
+          <SwingingEdgeBulbs tone="rose" />
+          <AmbientBokeh />
+        </>
+      )}
       {section.showFairyLights && <FairyLights className="section-fairy-lights" />}
 
       <div className="section-inner cover-blush__inner">
@@ -85,6 +94,7 @@ export function CoverSection({ section }: CoverSectionProps) {
           )}
         </div>
       </div>
+      <SnowDriftDivider color="rgba(79, 16, 36, 0.2)" />
     </section>
   );
 }

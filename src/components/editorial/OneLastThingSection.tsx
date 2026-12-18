@@ -24,7 +24,19 @@ export function OneLastThingSection({ section }: OneLastThingSectionProps) {
     >
       {section.showDecorations && <PineGarlandFrame tone="dark" showBows />}
       {section.showFairyLights && <FairyLights className="section-fairy-lights" />}
-      {section.showDecorations && <div className="last-letter__glow" aria-hidden="true" />}
+      {section.showDecorations && (
+        <>
+          <PineGarlandFrame tone="dark" showBows />
+          <div className="last-letter__glow" aria-hidden="true" />
+          <img
+            src="/illustrations/pine-corner.jpg"
+            alt=""
+            className="wl-pine-corner wl-pine-corner--left"
+            loading="lazy"
+            aria-hidden="true"
+          />
+        </>
+      )}
 
       <div className="section-inner">
         {section.kicker && (

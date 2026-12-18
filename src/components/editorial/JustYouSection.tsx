@@ -1,6 +1,9 @@
 import type { SiteSection } from '../../types/content';
 import { FairyLights } from '../christmas/FairyLights';
 import { HangingPhotoFrame } from '../wonderland/HangingPhotoFrame';
+import { LivingChristmasTree } from '../wonderland/LivingChristmasTree';
+import { AmbientBokeh } from '../wonderland/AmbientBokeh';
+import { SnowDriftDivider } from '../wonderland/SnowDriftDivider';
 import { BlockRenderer } from './BlockRenderer';
 import { RevealBlock } from './RevealBlock';
 
@@ -22,13 +25,7 @@ export function JustYouSection({ section }: JustYouSectionProps) {
       {section.showDecorations && (
         <>
           <div className="just-you__glow" aria-hidden="true" />
-          <img
-            src="/illustrations/christmas-tree.jpg"
-            alt=""
-            className="just-you-tree-wrap wl-illus-tree wl-mask-soft"
-            loading="lazy"
-            aria-hidden="true"
-          />
+          <AmbientBokeh />
         </>
       )}
 
@@ -66,9 +63,17 @@ export function JustYouSection({ section }: JustYouSectionProps) {
             )}
 
             <BlockRenderer blocks={section.blocks} light className="just-you__prose" />
+
+            {section.showDecorations && (
+              <div className="just-you-tree-medallion">
+                <LivingChristmasTree className="just-you-living-tree" />
+              </div>
+            )}
           </div>
         </div>
       </div>
+
+      <SnowDriftDivider color="rgba(255, 246, 241, 0.2)" />
     </section>
   );
 }

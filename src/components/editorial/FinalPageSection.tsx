@@ -4,6 +4,7 @@ import type { SiteContent } from '../../types/content';
 import { SantaSleighSky } from '../wonderland/SantaSleighSky';
 import { HangingPhotoFrame } from '../wonderland/HangingPhotoFrame';
 import { SparkleBurst } from '../wonderland/SparkleBurst';
+import { LivingChristmasTree } from '../wonderland/LivingChristmasTree';
 import { RevealBlock } from './RevealBlock';
 
 interface FinalPageSectionProps {
@@ -22,6 +23,11 @@ export function FinalPageSection({ finalPage }: FinalPageSectionProps) {
     <section id="final-page" className="final-moment" aria-label="The Final Moment">
       <div className="final-moment__glow" aria-hidden="true" />
       <SantaSleighSky showMoon showSanta={false} />
+      <div className="wl-village-banner is-finale" aria-hidden="true">
+        <img src="/illustrations/snowy-village.jpg" alt="" loading="lazy" />
+      </div>
+      <LivingChristmasTree className="final-wl-tree final-wl-tree--left" />
+      <LivingChristmasTree className="final-wl-tree final-wl-tree--right" />
 
       <div className="final-moment__shell">
         <SparkleBurst triggerKey={burstKey} count={30} />
