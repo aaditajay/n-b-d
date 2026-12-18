@@ -1,0 +1,202 @@
+/* ==========================================================================
+   LIQUID GLASS UI SYSTEM
+   Multi-layered frosted pink, burgundy, champagne & crystal glass surfaces
+   with specular top rims, inner light refraction, and graceful fallbacks.
+   ========================================================================== */
+
+.glass-surface {
+  position: relative;
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  overflow: hidden;
+  transition: transform 0.45s var(--ease-editorial),
+    border-color 0.4s ease,
+    box-shadow 0.45s ease,
+    background 0.4s ease;
+}
+
+/* Top specular liquid highlight rim */
+.glass-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 214, 226, 0.24) 36%,
+    rgba(255, 255, 255, 0.04) 68%,
+    rgba(232, 199, 147, 0.3) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Subtle diagonal glossy reflection sheen */
+.glass-surface::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.06) 28%,
+    rgba(255, 255, 255, 0) 52%
+  );
+  pointer-events: none;
+  opacity: 0.72;
+  transition: opacity 0.45s ease, transform 0.7s var(--ease-editorial);
+}
+
+.glass-surface:hover::after {
+  opacity: 1;
+  transform: translateX(4%);
+}
+
+/* --- Variant 1: Frosted Pink Crystal (for blush & cream sections) --- */
+.glass-pink {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 245, 248, 0.62) 0%,
+    rgba(248, 214, 225, 0.36) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow:
+    0 20px 50px rgba(112, 24, 52, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -12px 24px rgba(231, 154, 176, 0.16);
+}
+
+/* --- Variant 2: Translucent Burgundy Glass (for dark velvet & pine sections) --- */
+.glass-burgundy {
+  background: linear-gradient(
+    145deg,
+    rgba(122, 28, 56, 0.46) 0%,
+    rgba(48, 10, 24, 0.48) 100%
+  );
+  border: 1px solid rgba(255, 218, 228, 0.26);
+  box-shadow:
+    0 24px 60px rgba(12, 2, 6, 0.38),
+    inset 0 1px 0 rgba(255, 232, 238, 0.3),
+    inset 0 -16px 32px rgba(214, 88, 126, 0.14);
+}
+
+/* --- Variant 3: Champagne Tinted Frosted Glass --- */
+.glass-champagne {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 248, 238, 0.26) 0%,
+    rgba(232, 199, 147, 0.14) 100%
+  );
+  border: 1px solid rgba(245, 223, 184, 0.36);
+  box-shadow:
+    0 22px 54px rgba(15, 6, 10, 0.32),
+    inset 0 1px 0 rgba(255, 246, 226, 0.42),
+    inset 0 -10px 24px rgba(232, 199, 147, 0.1);
+}
+
+/* --- Variant 4: Frosted Pine Glass --- */
+.glass-pine {
+  background: linear-gradient(
+    145deg,
+    rgba(48, 92, 74, 0.42) 0%,
+    rgba(18, 40, 31, 0.52) 100%
+  );
+  border: 1px solid rgba(226, 240, 232, 0.28);
+  box-shadow:
+    0 24px 56px rgba(6, 16, 12, 0.34),
+    inset 0 1px 0 rgba(235, 248, 240, 0.3),
+    inset 0 -12px 24px rgba(142, 176, 159, 0.12);
+}
+
+/* --- Variant 5: Ultra-Clear Crystal (captions, pills, floating notes) --- */
+.glass-crystal {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 252, 253, 0.44) 0%,
+    rgba(255, 232, 239, 0.24) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 12px 32px rgba(56, 12, 28, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.68);
+}
+
+/* --- Liquid Glass Interactive Button --- */
+.glass-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border-radius: 999px;
+  padding: 0.92rem 2.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  overflow: hidden;
+  transition: transform 0.35s var(--ease-spring),
+    box-shadow 0.4s ease,
+    border-color 0.35s ease,
+    background 0.35s ease;
+}
+
+.glass-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 240, 245, 0.42) 50%,
+    rgba(255, 255, 255, 0) 80%
+  );
+  transform: translateX(-115%);
+  transition: transform 0.75s var(--ease-silk);
+  pointer-events: none;
+}
+
+.glass-btn:hover:not(:disabled)::before {
+  transform: translateX(115%);
+}
+
+.glass-btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.015);
+}
+
+.glass-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.975);
+}
+
+.glass-btn:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 4px;
+}
+
+/* Fallback for browsers without backdrop-filter */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-pink {
+    background: rgba(252, 232, 238, 0.94);
+  }
+  .glass-burgundy {
+    background: rgba(68, 16, 34, 0.92);
+  }
+  .glass-champagne {
+    background: rgba(78, 34, 42, 0.88);
+  }
+  .glass-pine {
+    background: rgba(25, 51, 40, 0.93);
+  }
+  .glass-crystal {
+    background: rgba(255, 244, 247, 0.9);
+  }
+}

@@ -1,0 +1,53 @@
+:root {
+  /* ========================================================================
+     Christmas Eve in a Little Pink World — Colour System
+     ======================================================================== */
+  --blush: #fae2e8;
+  --blush-soft: #fdf0f3;
+  --rose: #e79ab0;
+  --rose-deep: #c25574;
+  --cherry: #9e1e3c;
+  --cherry-bright: #b8294a;
+  --burgundy: #4a0e21;
+  --burgundy-deep: #2a0713;
+  --plum-night: #1d0812;
+  --pine: #193328;
+  --pine-soft: #25483a;
+  --pine-mist: #8eb09f;
+  --cream: #fff6f1;
+  --cream-warm: #fae9e0;
+  --champagne: #e8c793;
+  --gold-soft: #f5dfb8;
+  --gold-deep: #b88b52;
+  --snow: #fffafa;
+
+  /* Ink & Contrast Tokens */
+  --ink-dark: #35101d;
+  --ink-body: #522434;
+  --ink-muted: #7d4a5a;
+  --ink-light: #fff7f4;
+  --ink-light-soft: rgba(255, 245, 240, 0.84);
+  --ink-light-muted: rgba(250, 224, 232, 0.68);
+
+  /* Liquid Glass Border & Glow Tokens */
+  --glass-border-light: rgba(255, 245, 248, 0.52);
+  --glass-border-pink: rgba(244, 184, 202, 0.42);
+  --glass-border-gold: rgba(240, 208, 152, 0.45);
+  --glass-border-dark: rgba(74, 14, 33, 0.14);
+
+  /* Typography */
+  --font-display: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-script: 'La Belle Aurore', 'Cormorant Garamond', cursive;
+
+  /* Layout Rhythm */
+  --page-max: 1320px;
+  --gutter: clamp(1.25rem, 4vw, 3.75rem);
+  --section-space: clamp(5rem, 10.5vw, 9.5rem);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
