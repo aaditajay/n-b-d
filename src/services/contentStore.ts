@@ -51,6 +51,11 @@ function fallbackAssetsList(): AssetFileInfo[] {
   ];
 }
 
+function isJsonResponse(res: Response): boolean {
+  const ct = res.headers.get('content-type') ?? '';
+  return res.ok && ct.includes('application/json');
+}
+
 /**
  * Loads live content for the public birthday experience.
  * If `?preview=draft` is present, loads the latest draft so full-page preview works!
@@ -60,7 +65,7 @@ export async function loadPublicContent(previewDraft = false): Promise<SiteConte
     // Try disk-backed draft API first
     try {
       const res = await fetch('/api/content', { cache: 'no-store' });
-      if (res.ok) {
+      if (isJsonResponse(res)) {
         const data = (await res.json()) as {
           draft?: SiteContent | null;
           published?: SiteContent | null;
@@ -78,7 +83,7 @@ export async function loadPublicContent(previewDraft = false): Promise<SiteConte
   // Primary cross-device source of truth: static JSON in public/content/
   try {
     const res = await fetch('/content/site-content.json', { cache: 'no-store' });
-    if (res.ok) {
+    if (isJsonResponse(res)) {
       const data = (await res.json()) as SiteContent;
       if (data && Array.isArray(data.sections)) {
         return data;
@@ -102,7 +107,7 @@ export async function loadBackstageContent(): Promise<{
 }> {
   try {
     const res = await fetch('/api/content', { cache: 'no-store' });
-    if (res.ok) {
+    if (isJsonResponse(res)) {
       const data = (await res.json()) as {
         mode?: string;
         published?: SiteContent | null;
@@ -124,7 +129,7 @@ export async function loadBackstageContent(): Promise<{
   let staticPublished: SiteContent | null = null;
   try {
     const res = await fetch('/content/site-content.json', { cache: 'no-store' });
-    if (res.ok) {
+    if (isJsonResponse(res)) {
       staticPublished = (await res.json()) as SiteContent;
     }
   } catch {
@@ -202,7 +207,7 @@ export async function fetchAvailableAssets(): Promise<{
 }> {
   try {
     const res = await fetch('/api/assets', { cache: 'no-store' });
-    if (res.ok) {
+    if (isJsonResponse(res)) {
       const data = (await res.json()) as { assets?: AssetFileInfo[] };
       if (Array.isArray(data.assets)) {
         return { mode: 'file', assets: data.assets };
