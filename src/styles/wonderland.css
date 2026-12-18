@@ -1,0 +1,898 @@
+/* ==========================================================================
+   CHRISTMAS WONDERLAND LIVING WORLD STYLES & ANIMATIONS
+   Illustrated storybook assets, hanging wooden-clip frames, Santa's sleigh,
+   snowy village horizon, twilight pine garlands, wax seals & sparkle bursts.
+   ========================================================================== */
+
+/* ---------- Illustrated Asset Blending ---------- */
+.wl-illus-tree {
+  mix-blend-mode: lighten;
+  filter: drop-shadow(0 18px 42px rgba(255, 198, 214, 0.22));
+  pointer-events: none;
+  user-select: none;
+}
+
+.wl-illus-gifts {
+  mix-blend-mode: lighten;
+  filter: drop-shadow(0 14px 32px rgba(0, 0, 0, 0.28));
+  pointer-events: none;
+  user-select: none;
+}
+
+.wl-illus-ornaments {
+  mix-blend-mode: lighten;
+  pointer-events: none;
+  user-select: none;
+}
+
+.wl-illus-sleigh {
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 12px rgba(255, 224, 158, 0.65));
+  pointer-events: none;
+  user-select: none;
+}
+
+.wl-mask-soft {
+  -webkit-mask-image: radial-gradient(ellipse 76% 86% at 50% 52%, black 52%, transparent 98%);
+  mask-image: radial-gradient(ellipse 76% 86% at 50% 52%, black 52%, transparent 98%);
+}
+
+.wl-mask-vertical {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 18%, black 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, black 18%, black 82%, transparent 100%);
+}
+
+.wl-ornament-vignette {
+  border-radius: 22px;
+  -webkit-mask-image: radial-gradient(ellipse 84% 88% at 50% 48%, black 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 84% 88% at 50% 48%, black 58%, transparent 100%);
+}
+
+.wl-sleigh-img {
+  width: clamp(230px, 30vw, 390px);
+  height: auto;
+  display: block;
+}
+
+/* ---------- Animated Twinkle & Breeze Motion ---------- */
+.wl-tree-light {
+  animation: wl-bulb-pulse 2.8s ease-in-out infinite alternate;
+}
+
+.wl-twinkle-slow {
+  animation: wl-star-breathe 3.8s ease-in-out infinite alternate;
+}
+
+@keyframes wl-bulb-pulse {
+  0% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes wl-star-breathe {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+.wl-window-glow {
+  animation: wl-window-flicker 4.4s ease-in-out infinite alternate;
+}
+
+@keyframes wl-window-flicker {
+  0% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes wl-gentle-swing {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+/* ---------- Pine Garland Frame ---------- */
+.wl-garland {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  right: 0;
+  height: 76px;
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.wl-garland__svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Starry Sky, Crescent Moon & Santa's Sleigh ---------- */
+.wl-sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.wl-star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff7dc;
+  box-shadow: 0 0 8px rgba(255, 240, 198, 0.85);
+  animation: wl-bulb-pulse 3.2s ease-in-out infinite alternate;
+}
+
+.wl-moon-wrap {
+  position: absolute;
+  top: clamp(28px, 6vh, 64px);
+  right: clamp(24px, 7vw, 110px);
+  width: clamp(56px, 7vw, 88px);
+  height: clamp(56px, 7vw, 88px);
+}
+
+.wl-moon-halo {
+  position: absolute;
+  inset: -45%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 238, 186, 0.34) 0%, transparent 70%);
+}
+
+.wl-moon {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 18px rgba(255, 238, 186, 0.55));
+}
+
+.wl-sleigh-track {
+  position: absolute;
+  top: clamp(28px, 6vh, 72px);
+  left: 0;
+  right: 0;
+  height: clamp(130px, 20vw, 220px);
+  overflow: hidden;
+}
+
+.wl-sleigh-flight {
+  position: absolute;
+  top: 0;
+  left: -320px;
+  display: flex;
+  align-items: center;
+  animation: wl-sleigh-glide 24s linear infinite;
+}
+
+.wl-sleigh-trail {
+  width: 120px;
+  height: 3px;
+  margin-right: -12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 236, 186, 0), rgba(255, 224, 148, 0.72));
+  box-shadow: 0 0 12px rgba(255, 224, 148, 0.55);
+}
+
+.wl-sleigh-svg,
+.wl-sleigh-img {
+  width: clamp(190px, 24vw, 290px);
+  height: auto;
+  display: block;
+}
+
+@keyframes wl-sleigh-glide {
+  0% {
+    transform: translateX(0) translateY(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateX(calc(50vw + 180px)) translateY(-14px);
+    opacity: 1;
+  }
+  92% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(calc(100vw + 420px)) translateY(4px);
+    opacity: 0;
+  }
+}
+
+/* ---------- Snowy Village Horizon ---------- */
+.wl-village {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(130px, 22vw, 230px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.wl-village-banner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(180px, 32vw, 340px);
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.85) 36%, black 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.85) 36%, black 100%);
+}
+
+.wl-village-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 78%;
+  opacity: 0.62;
+}
+
+/* ---------- Opening Cake Wonderland Flanking Trees ---------- */
+.cake-wl-tree {
+  position: absolute;
+  bottom: 2%;
+  width: clamp(130px, 22vw, 300px);
+  z-index: 2;
+  opacity: 0.78;
+}
+
+.cake-wl-tree--left {
+  left: clamp(-24px, 2vw, 48px);
+}
+
+.cake-wl-tree--right {
+  right: clamp(-24px, 2vw, 48px);
+  transform: scaleX(-1);
+}
+
+.cake-wl-gifts {
+  position: absolute;
+  bottom: 1%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(180px, 26vw, 320px);
+  opacity: 0.34;
+  z-index: 1;
+}
+
+.cake-star-halo {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(220px, 38vw, 460px);
+  height: clamp(220px, 38vw, 460px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 228, 178, 0.22) 0%, transparent 66%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ---------- Hanging Photo Frames ---------- */
+
+/* 1. Wreath Heirloom Cover Frame */
+.wl-photo-wreath {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  margin: 0 auto;
+  padding: 26px 26px 34px;
+}
+
+.wl-photo-wreath__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.wl-photo-wreath__inner {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 999px 999px 999px 999px / 48% 48% 48% 48%;
+  overflow: hidden;
+  border: 5px solid rgba(255, 250, 252, 0.84);
+  box-shadow: 0 32px 68px rgba(102, 22, 48, 0.25);
+}
+
+/* 2. Wooden Clothespin Hanging Polaroid */
+.wl-photo-clip {
+  position: relative;
+  background: #fff9f7;
+  border-radius: 6px;
+  padding: 14px 14px 26px;
+  box-shadow:
+    0 24px 52px rgba(84, 18, 42, 0.2),
+    0 3px 10px rgba(84, 18, 42, 0.08);
+  transform-origin: top center;
+}
+
+.wl-photo-clip__photo {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--cream-warm);
+}
+
+.wl-clothespin {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 18px;
+  height: 44px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #b88454 0%, #dfa872 52%, #a87547 100%);
+  box-shadow: 0 4px 10px rgba(42, 18, 8, 0.32);
+  z-index: 6;
+}
+
+.wl-clothespin__spring {
+  position: absolute;
+  top: 19px;
+  left: -2px;
+  right: -2px;
+  height: 5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #8b8f94, #e5e8ec, #6d7074);
+}
+
+/* 3. Hanging Glass Ornament Photo Frame */
+.wl-photo-ornament {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: wl-gentle-swing 5.2s ease-in-out infinite;
+}
+
+.wl-photo-ornament__thread {
+  width: 1.5px;
+  height: 44px;
+  background: linear-gradient(180deg, rgba(245, 223, 184, 0.15), var(--gold-soft));
+}
+
+.wl-photo-ornament__cap {
+  width: 34px;
+  height: 15px;
+  border-radius: 5px 5px 2px 2px;
+  background: linear-gradient(90deg, #a67b42, #f5dfb8, #a67b42);
+  z-index: 3;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+.wl-photo-ornament__sphere {
+  position: relative;
+  width: clamp(200px, 24vw, 250px);
+  height: clamp(200px, 24vw, 250px);
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid rgba(245, 223, 184, 0.72);
+  box-shadow:
+    0 24px 54px rgba(10, 2, 6, 0.48),
+    inset 0 0 24px rgba(255, 232, 240, 0.25);
+  margin-top: -2px;
+}
+
+.wl-photo-ornament__gloss {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.38) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.wl-photo-ornament__cap-text {
+  margin-top: 0.9rem;
+  padding: 0.45rem 1.05rem;
+  border-radius: 999px;
+  font-family: var(--font-script);
+  font-size: 1.18rem;
+  color: var(--gold-soft);
+}
+
+/* 4. Vintage Gold Heirloom Hanging Frame */
+.wl-photo-vintage {
+  position: relative;
+  transform-origin: top center;
+  animation: wl-gentle-swing 6.4s ease-in-out infinite;
+}
+
+.wl-photo-vintage__hook {
+  position: relative;
+  height: 36px;
+  display: flex;
+  justify-content: center;
+}
+
+.wl-photo-vintage__nail {
+  position: absolute;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff0c8, #b88b52);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.wl-photo-vintage__wire {
+  position: absolute;
+  top: 5px;
+  width: 110px;
+  height: 1.5px;
+  background: rgba(245, 223, 184, 0.6);
+  transform-origin: center top;
+}
+.wl-photo-vintage__wire--l {
+  right: 50%;
+  transform: rotate(-18deg);
+  transform-origin: right top;
+}
+.wl-photo-vintage__wire--r {
+  left: 50%;
+  transform: rotate(18deg);
+  transform-origin: left top;
+}
+
+.wl-photo-vintage__frame {
+  position: relative;
+  padding: 14px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #d7b278, #8c6232 45%, #e6c690 100%);
+  box-shadow: 0 28px 64px rgba(8, 2, 5, 0.55);
+}
+
+.wl-photo-vintage__mat {
+  padding: 10px;
+  border-radius: 8px;
+  background: #fbf2e9;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+.wl-photo-vintage__mat img {
+  border-radius: 4px;
+}
+
+.wl-photo-vintage__caption {
+  margin-top: 0.65rem;
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: 1.2rem;
+  color: #3a1a0d;
+}
+
+/* ---------- Scrapbook Clothesline Wire ---------- */
+.scrapbook-clothesline {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.scrapbook-wire-svg {
+  width: 100%;
+  height: 54px;
+  display: block;
+  margin-bottom: -24px;
+  pointer-events: none;
+}
+
+/* ---------- Portrait inside Snow Globe ---------- */
+.snowglobe-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.snowglobe__portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  filter: saturate(0.95) brightness(0.92);
+}
+
+.snowglobe__tint {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(255, 224, 236, 0.14) 0%,
+    rgba(42, 10, 26, 0.34) 100%
+  );
+  pointer-events: none;
+}
+
+.snowglobe__drift {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 62px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ---------- Interactive Wish Present Cluster ---------- */
+.wl-gifts-wrap {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.wl-gifts-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cherry);
+}
+
+.wl-gifts-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(1rem, 2.8vw, 2rem);
+}
+
+.wl-gift {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.wl-gift__lid {
+  position: relative;
+  display: block;
+  width: 86px;
+  height: 20px;
+  border-radius: 6px;
+  z-index: 3;
+  box-shadow: 0 6px 14px rgba(56, 12, 28, 0.24);
+}
+
+.wl-gift__box {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 66px;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 16px 32px rgba(72, 16, 36, 0.22);
+  overflow: hidden;
+}
+
+.wl-gift--size-1 .wl-gift__box {
+  height: 82px;
+}
+.wl-gift--size-2 .wl-gift__box {
+  width: 90px;
+  height: 60px;
+}
+.wl-gift--size-2 .wl-gift__lid {
+  width: 98px;
+}
+.wl-gift--size-3 .wl-gift__box {
+  height: 76px;
+}
+
+.wl-gift--rose .wl-gift__box,
+.wl-gift--rose .wl-gift__lid {
+  background: linear-gradient(145deg, #f7b6c9, #d45d82);
+}
+.wl-gift--cherry .wl-gift__box,
+.wl-gift--cherry .wl-gift__lid {
+  background: linear-gradient(145deg, #cf355c, #821431);
+}
+.wl-gift--gold .wl-gift__box,
+.wl-gift--gold .wl-gift__lid {
+  background: linear-gradient(145deg, #fae8c2, #c4924c);
+}
+.wl-gift--pine .wl-gift__box,
+.wl-gift--pine .wl-gift__lid {
+  background: linear-gradient(145deg, #357058, #19382b);
+}
+
+.wl-gift__ribbon-v,
+.wl-gift__ribbon-lid {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 12px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, rgba(255, 240, 200, 0.8), #fff6e2, rgba(232, 199, 147, 0.85));
+}
+
+.wl-gift__ribbon-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 46%;
+  height: 10px;
+  background: rgba(255, 244, 214, 0.82);
+}
+
+.wl-gift__bow {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 26px;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  border: 3.5px solid #fff2d4;
+}
+
+.wl-gift__tag {
+  position: relative;
+  z-index: 2;
+  padding: 0.14rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(255, 250, 252, 0.92);
+  color: var(--burgundy);
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.wl-gift-reveal {
+  position: relative;
+  width: 100%;
+  max-width: 28rem;
+  border-radius: 22px;
+  padding: 1.35rem 2.2rem 1.35rem 1.5rem;
+  text-align: left;
+}
+
+.wl-gift-reveal__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(158, 30, 60, 0.2);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--burgundy);
+  display: grid;
+  place-items: center;
+}
+
+.wl-gift-reveal__title {
+  display: block;
+  font-family: var(--font-script);
+  font-size: 1.35rem;
+  color: var(--cherry);
+  margin-bottom: 0.25rem;
+}
+
+.wl-gift-reveal__msg {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--ink-dark);
+}
+
+/* ---------- Sparkle Burst ---------- */
+.wl-sparkle-burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.wl-sparkle-mote {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow: 0 0 10px currentColor;
+  animation: wl-burst-out 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes wl-burst-out {
+  0% {
+    transform: translate(0, 0) scale(0.4);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(0);
+    opacity: 0;
+  }
+}
+
+/* ---------- Wax Seal, Doodles & Bulb Toggle ---------- */
+.wl-wax-seal {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  width: 58px;
+  height: 58px;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.42));
+  transform: rotate(-8deg);
+}
+
+.wl-hand-arrow {
+  width: 78px;
+  height: 40px;
+  color: var(--cherry);
+  opacity: 0.72;
+}
+
+.wl-holly {
+  width: 64px;
+  height: 40px;
+}
+
+.wl-candy-cane {
+  width: 34px;
+  height: 60px;
+  filter: drop-shadow(0 6px 12px rgba(74, 14, 33, 0.22));
+}
+
+.wl-bulb-switch {
+  padding: 0.46rem 1.05rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  border: 1px solid rgba(255, 224, 232, 0.38);
+  background: rgba(255, 240, 244, 0.12);
+  color: var(--cream);
+}
+
+.wl-bulb-switch__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffe8a8;
+  box-shadow: 0 0 12px #ffe8a8;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.wl-bulb-switch.is-dim .wl-bulb-switch__dot {
+  background: rgba(255, 224, 232, 0.32);
+  box-shadow: none;
+}
+
+.cherry-wishes-section.is-lights-dim .fairy-lights__bulb {
+  opacity: 0.18 !important;
+  animation: none;
+}
+
+/* ---------- Section Illustrated Placements ---------- */
+.just-you-tree-wrap {
+  position: absolute;
+  right: clamp(-60px, -1vw, 0px);
+  bottom: -12px;
+  width: clamp(190px, 24vw, 310px);
+  opacity: 0.55;
+  z-index: 1;
+}
+
+.eve-tree-wrap {
+  width: clamp(200px, 26vw, 330px);
+  margin: 0 auto;
+}
+
+.eve-scene-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: end;
+  gap: 1.5rem;
+}
+
+.pine-gifts-accent {
+  width: clamp(160px, 20vw, 240px);
+  margin-top: 1rem;
+  opacity: 0.88;
+}
+
+.cherry-ornaments-illus {
+  width: clamp(170px, 20vw, 230px);
+  margin: 0 auto;
+  opacity: 0.86;
+}
+
+.notices-doodle-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.cover-side-candy {
+  position: absolute;
+  left: -18px;
+  bottom: 36px;
+  transform: rotate(-16deg);
+  z-index: 5;
+}
+
+.cover-side-holly {
+  position: absolute;
+  right: -12px;
+  bottom: 24px;
+  transform: rotate(14deg);
+  z-index: 5;
+}
+
+/* ---------- Mobile Tuning ---------- */
+@media (max-width: 900px) {
+  .cake-wl-tree {
+    width: 118px;
+    opacity: 0.42;
+  }
+  .just-you-tree-wrap {
+    opacity: 0.24;
+    width: 180px;
+  }
+  .eve-scene-row {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .cover-side-candy,
+  .cover-side-holly {
+    display: none;
+  }
+  .wl-photo-wreath {
+    padding: 18px 18px 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wl-sleigh-flight,
+  .wl-tree-light,
+  .wl-twinkle-slow,
+  .wl-star,
+  .wl-window-glow,
+  .wl-photo-ornament,
+  .wl-photo-vintage {
+    animation: none;
+  }
+  .wl-sleigh-flight {
+    left: 28%;
+    opacity: 0.85;
+  }
+}

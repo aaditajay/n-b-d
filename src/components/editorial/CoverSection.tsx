@@ -2,7 +2,10 @@ import { motion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
 import type { SiteSection } from '../../types/content';
 import { FairyLights } from '../christmas/FairyLights';
-import { PhotoMaskReveal, RevealBlock } from './RevealBlock';
+import { PineGarlandFrame } from '../wonderland/PineGarlandFrame';
+import { HangingPhotoFrame } from '../wonderland/HangingPhotoFrame';
+import { CandyCaneDoodle, HollySprig } from '../wonderland/WonderlandIcons';
+import { RevealBlock } from './RevealBlock';
 
 interface CoverSectionProps {
   section: SiteSection;
@@ -19,10 +22,10 @@ export function CoverSection({ section }: CoverSectionProps) {
       className={`xmas-section cover-blush theme-${section.themePreset}`}
       aria-label={section.name}
     >
+      {section.showDecorations && <PineGarlandFrame tone="light" showBows />}
       {section.showFairyLights && <FairyLights className="section-fairy-lights" />}
 
       <div className="section-inner cover-blush__inner">
-        {/* Top edition ribbon bar */}
         <RevealBlock className="cover-blush__meta">
           {meta?.editionBadge && (
             <span className="glass-surface glass-crystal cover-pill">
@@ -33,7 +36,6 @@ export function CoverSection({ section }: CoverSectionProps) {
           {meta?.dateLabel && <span className="cover-blush__date">{meta.dateLabel}</span>}
         </RevealBlock>
 
-        {/* Oversized Masthead */}
         <motion.div
           className="cover-blush__masthead-wrap"
           initial={{ opacity: 0, y: 20 }}
@@ -47,7 +49,6 @@ export function CoverSection({ section }: CoverSectionProps) {
           )}
         </motion.div>
 
-        {/* Asymmetric Cover Composition */}
         <div className={`cover-blush__grid ${isReversed ? 'is-reversed' : ''}`}>
           <RevealBlock className="cover-blush__lines" delay={0.14}>
             {meta?.tagline && <p className="cover-blush__tagline">{meta.tagline}</p>}
@@ -65,27 +66,22 @@ export function CoverSection({ section }: CoverSectionProps) {
           </RevealBlock>
 
           {heroImg && (
-            <PhotoMaskReveal className="cover-blush__photo-wrap" delay={0.08}>
-              <figure className="cover-blush__figure">
-                <img
-                  src={heroImg.src}
-                  alt={heroImg.alt}
-                  style={{ objectPosition: heroImg.focalPoint || '50% 28%' }}
-                  className="editorial-img"
-                  loading="lazy"
-                />
-                {heroImg.caption && (
-                  <figcaption className="glass-surface glass-crystal cover-blush__caption">
-                    <span>{heroImg.caption}</span>
-                  </figcaption>
-                )}
-              </figure>
+            <div className="cover-blush__photo-wrap">
+              {section.showDecorations && <CandyCaneDoodle className="cover-side-candy" />}
+              <HangingPhotoFrame
+                src={heroImg.src}
+                alt={heroImg.alt}
+                focalPoint={heroImg.focalPoint}
+                variant="wreath"
+                caption={heroImg.caption}
+              />
+              {section.showDecorations && <HollySprig className="cover-side-holly" />}
               {section.showDecorations && meta?.stamp && (
                 <span className="handwritten-stamp cover-blush__stamp" aria-hidden="true">
                   {meta.stamp}
                 </span>
               )}
-            </PhotoMaskReveal>
+            </div>
           )}
         </div>
       </div>

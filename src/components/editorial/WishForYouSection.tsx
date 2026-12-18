@@ -1,5 +1,6 @@
 import type { SiteSection } from '../../types/content';
 import { FairyLights } from '../christmas/FairyLights';
+import { WishPresentCluster } from '../wonderland/WishPresentCluster';
 import { BlockRenderer } from './BlockRenderer';
 import { RevealBlock } from './RevealBlock';
 
@@ -35,6 +36,7 @@ export function WishForYouSection({ section }: WishForYouSectionProps) {
             className="cream-letter__prose"
             baseDelay={0}
           />
+          {section.showDecorations && <WishPresentCluster />}
         </RevealBlock>
       </div>
     </section>

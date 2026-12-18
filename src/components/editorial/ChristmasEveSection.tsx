@@ -1,6 +1,8 @@
 import type { SiteSection } from '../../types/content';
+import { PHOTOS } from '../../data/assets';
 import { FairyLights } from '../christmas/FairyLights';
 import { SnowGlobe } from '../christmas/SnowGlobe';
+import { SantaSleighSky } from '../wonderland/SantaSleighSky';
 import { BlockRenderer } from './BlockRenderer';
 import { RevealBlock } from './RevealBlock';
 
@@ -11,6 +13,7 @@ interface ChristmasEveSectionProps {
 export function ChristmasEveSection({ section }: ChristmasEveSectionProps) {
   const globe = section.snowGlobe;
   const showGlobe = globe && globe.enabled;
+  const globePhoto = section.images[0]?.src ?? PHOTOS.hills.src;
 
   return (
     <section
@@ -18,10 +21,17 @@ export function ChristmasEveSection({ section }: ChristmasEveSectionProps) {
       className={`xmas-section eve-section theme-${section.themePreset}`}
       aria-label={section.name}
     >
+      {/* Starry night sky, crescent moon & Santa's gilded sleigh gliding across! */}
+      <SantaSleighSky showMoon showSanta />
       {section.showFairyLights && <FairyLights className="section-fairy-lights" />}
       {section.showDecorations && <div className="eve-section__glow" aria-hidden="true" />}
 
-      <div className="section-inner">
+      {/* Panoramic Illustrated Snowy Christmas Eve Village Horizon */}
+      <div className="wl-village-banner" aria-hidden="true">
+        <img src="/illustrations/snowy-village.jpg" alt="" loading="lazy" />
+      </div>
+
+      <div className="section-inner" style={{ paddingBottom: 'clamp(4rem, 10vw, 8rem)' }}>
         {section.kicker && (
           <RevealBlock className="kicker-row kicker-row--light">
             <span className="kicker-pill kicker-pill--gold">{section.kicker}</span>
@@ -39,11 +49,22 @@ export function ChristmasEveSection({ section }: ChristmasEveSectionProps) {
 
           {showGlobe && (
             <RevealBlock className="eve-globe-col" delay={0.18}>
-              <SnowGlobe
-                hint={globe.hint}
-                shakeLabel={globe.shakeLabel}
-                message={globe.message}
-              />
+              <div className="eve-scene-row">
+                <img
+                  src="/illustrations/christmas-tree.jpg"
+                  alt=""
+                  className="eve-tree-wrap wl-illus-tree wl-mask-soft"
+                  loading="lazy"
+                  aria-hidden="true"
+                />
+                <SnowGlobe
+                  hint={globe.hint}
+                  shakeLabel={globe.shakeLabel}
+                  message={globe.message}
+                  photoSrc={globePhoto}
+                  photoAlt="Kalyani smiling softly inside the Christmas Eve snow globe"
+                />
+              </div>
             </RevealBlock>
           )}
         </div>

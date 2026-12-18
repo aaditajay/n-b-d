@@ -1,7 +1,8 @@
 import type { SiteSection } from '../../types/content';
 import { FairyLights } from '../christmas/FairyLights';
+import { HangingPhotoFrame } from '../wonderland/HangingPhotoFrame';
 import { BlockRenderer } from './BlockRenderer';
-import { PhotoMaskReveal, RevealBlock } from './RevealBlock';
+import { RevealBlock } from './RevealBlock';
 
 interface JustYouSectionProps {
   section: SiteSection;
@@ -18,7 +19,18 @@ export function JustYouSection({ section }: JustYouSectionProps) {
       aria-label={section.name}
     >
       {section.showFairyLights && <FairyLights className="section-fairy-lights" />}
-      {section.showDecorations && <div className="just-you__glow" aria-hidden="true" />}
+      {section.showDecorations && (
+        <>
+          <div className="just-you__glow" aria-hidden="true" />
+          <img
+            src="/illustrations/christmas-tree.jpg"
+            alt=""
+            className="just-you-tree-wrap wl-illus-tree wl-mask-soft"
+            loading="lazy"
+            aria-hidden="true"
+          />
+        </>
+      )}
 
       <div className="section-inner">
         {section.kicker && (
@@ -30,22 +42,16 @@ export function JustYouSection({ section }: JustYouSectionProps) {
 
         <div className={`just-you__grid ${isReversed ? 'is-reversed' : ''}`}>
           {img && (
-            <PhotoMaskReveal className="just-you__media">
-              <figure className="just-you__figure">
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  style={{ objectPosition: img.focalPoint || '50% 24%' }}
-                  className="editorial-img"
-                  loading="lazy"
-                />
-              </figure>
-              {section.showDecorations && section.floatingNote && (
-                <div className="glass-surface glass-burgundy just-you__floating-note">
-                  <span className="handwritten-note">{section.floatingNote}</span>
-                </div>
-              )}
-            </PhotoMaskReveal>
+            <div className="just-you__media">
+              <HangingPhotoFrame
+                src={img.src}
+                alt={img.alt}
+                focalPoint={img.focalPoint}
+                variant="vintage"
+                caption={section.floatingNote}
+                swingDelay={0.3}
+              />
+            </div>
           )}
 
           <div className="just-you__copy">

@@ -1,7 +1,10 @@
 import type { SiteSection } from '../../types/content';
 import { sanitizeRichHtml } from '../../utils/sanitize';
 import { FairyLights } from '../christmas/FairyLights';
-import { PhotoMaskReveal, RevealBlock } from './RevealBlock';
+import { PineGarlandFrame } from '../wonderland/PineGarlandFrame';
+import { HangingPhotoFrame } from '../wonderland/HangingPhotoFrame';
+import { WaxSeal } from '../wonderland/WonderlandIcons';
+import { RevealBlock } from './RevealBlock';
 
 interface OneLastThingSectionProps {
   section: SiteSection;
@@ -19,6 +22,7 @@ export function OneLastThingSection({ section }: OneLastThingSectionProps) {
       className={`xmas-section last-letter-section theme-${section.themePreset}`}
       aria-label={section.name}
     >
+      {section.showDecorations && <PineGarlandFrame tone="dark" showBows />}
       {section.showFairyLights && <FairyLights className="section-fairy-lights" />}
       {section.showDecorations && <div className="last-letter__glow" aria-hidden="true" />}
 
@@ -75,25 +79,21 @@ export function OneLastThingSection({ section }: OneLastThingSectionProps) {
                 )}
               </div>
             )}
+
+            {section.showDecorations && <WaxSeal monogram="K" />}
           </RevealBlock>
 
           {img && (
-            <PhotoMaskReveal className="last-letter__media" delay={0.2}>
-              <figure className="last-letter__figure">
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  style={{ objectPosition: img.focalPoint || '50% 36%' }}
-                  className="editorial-img"
-                  loading="lazy"
-                />
-                {img.caption && (
-                  <figcaption className="glass-surface glass-burgundy last-letter__caption">
-                    {img.caption}
-                  </figcaption>
-                )}
-              </figure>
-            </PhotoMaskReveal>
+            <div className="last-letter__media">
+              <HangingPhotoFrame
+                src={img.src}
+                alt={img.alt}
+                focalPoint={img.focalPoint}
+                variant="vintage"
+                caption={img.caption || 'always worth keeping'}
+                swingDelay={0.4}
+              />
+            </div>
           )}
         </div>
       </div>

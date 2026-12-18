@@ -1,6 +1,6 @@
-import { motion } from 'framer-motion';
 import type { SiteSection } from '../../types/content';
 import { FairyLights } from '../christmas/FairyLights';
+import { HangingPhotoFrame } from '../wonderland/HangingPhotoFrame';
 import { BlockRenderer } from './BlockRenderer';
 import { RevealBlock } from './RevealBlock';
 
@@ -36,47 +36,45 @@ export function ScrapbookSection({ section }: ScrapbookSectionProps) {
           )}
         </div>
 
+        {/* Wall of Memories Clothesline with wooden clips & fairy cord */}
         {section.images.length > 0 && (
-          <div className="polaroid-grid">
-            {section.images.map((photo, idx) => {
-              const tiltStr = photo.tilt ?? (idx % 2 === 0 ? '-2deg' : '2deg');
-              return (
-                <motion.figure
+          <div className="scrapbook-clothesline">
+            <svg className="scrapbook-wire-svg" viewBox="0 0 1200 54" preserveAspectRatio="none" aria-hidden="true">
+              <path
+                d="M0 10 Q300 52 600 18 Q900 52 1200 10"
+                stroke="#8f1d3a"
+                strokeWidth="2"
+                strokeOpacity="0.45"
+                fill="none"
+              />
+              {[180, 420, 780, 1020].map((x, idx) => (
+                <circle
+                  key={x}
+                  cx={x}
+                  cy={idx % 2 === 0 ? 30 : 32}
+                  r="4.5"
+                  fill={idx % 2 === 0 ? '#ffe5a3' : '#ffbfd2'}
+                  className="wl-tree-light"
+                  style={{ animationDelay: `${idx * 0.45}s` }}
+                />
+              ))}
+            </svg>
+
+            <div className="polaroid-grid">
+              {section.images.map((photo, idx) => (
+                <HangingPhotoFrame
                   key={photo.id}
-                  className="polaroid-card"
-                  style={{ '--tilt': tiltStr } as React.CSSProperties}
-                  initial={{ opacity: 0, y: 34, rotate: idx % 2 === 0 ? -4 : 4 }}
-                  whileInView={{ opacity: 1, y: 0, rotate: parseFloat(tiltStr) || 0 }}
-                  whileHover={{ rotate: 0, y: -8, scale: 1.02 }}
-                  viewport={{ once: true, amount: 0.16 }}
-                  transition={{ duration: 0.75, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                >
-                  {section.showDecorations && <span className="polaroid-tape" aria-hidden="true" />}
-
-                  <div className="polaroid-photo-wrap">
-                    <img
-                      src={photo.src}
-                      alt={photo.alt}
-                      style={{ objectPosition: photo.focalPoint || '50% 30%' }}
-                      className="editorial-img"
-                      loading="lazy"
-                    />
-                  </div>
-
-                  {section.showDecorations && photo.sticker && (
-                    <span className="glass-surface glass-crystal polaroid-sticker">
-                      {photo.sticker}
-                    </span>
-                  )}
-
-                  {photo.caption && (
-                    <figcaption className="polaroid-caption">
-                      <p>{photo.caption}</p>
-                    </figcaption>
-                  )}
-                </motion.figure>
-              );
-            })}
+                  src={photo.src}
+                  alt={photo.alt}
+                  focalPoint={photo.focalPoint}
+                  variant="clip"
+                  caption={photo.caption}
+                  sticker={photo.sticker}
+                  tilt={photo.tilt ?? (idx % 2 === 0 ? '-2.2deg' : '2.2deg')}
+                  swingDelay={idx * 0.6}
+                />
+              ))}
+            </div>
           </div>
         )}
 

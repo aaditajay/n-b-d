@@ -1,6 +1,9 @@
+import { useState } from 'react';
 import type { SiteSection } from '../../types/content';
 import { FairyLights } from '../christmas/FairyLights';
 import { InteractiveOrnaments } from '../christmas/InteractiveOrnaments';
+import { PineGarlandFrame } from '../wonderland/PineGarlandFrame';
+import { BulbToggleSwitch } from '../wonderland/WonderlandIcons';
 import { BlockRenderer } from './BlockRenderer';
 import { RevealBlock } from './RevealBlock';
 
@@ -9,15 +12,19 @@ interface WishesSectionProps {
 }
 
 export function WishesSection({ section }: WishesSectionProps) {
+  const [lightsOn, setLightsOn] = useState(true);
   const ornaments = section.ornaments;
   const showOrnaments = ornaments && ornaments.enabled && ornaments.items.length > 0;
 
   return (
     <section
       id={section.id}
-      className={`xmas-section cherry-wishes-section theme-${section.themePreset}`}
+      className={`xmas-section cherry-wishes-section theme-${section.themePreset} ${
+        lightsOn ? '' : 'is-lights-dim'
+      }`}
       aria-label={section.name}
     >
+      {section.showDecorations && <PineGarlandFrame tone="dark" showBows />}
       {section.showFairyLights && <FairyLights className="section-fairy-lights" />}
       {section.showDecorations && <div className="cherry-wishes__glow" aria-hidden="true" />}
 
@@ -26,6 +33,7 @@ export function WishesSection({ section }: WishesSectionProps) {
           <RevealBlock className="kicker-row kicker-row--light">
             <span className="kicker-pill">{section.kicker}</span>
             <span className="kicker-rule" aria-hidden="true" />
+            <BulbToggleSwitch lightsOn={lightsOn} onToggle={() => setLightsOn((v) => !v)} />
           </RevealBlock>
         )}
 
@@ -44,6 +52,15 @@ export function WishesSection({ section }: WishesSectionProps) {
 
           {showOrnaments && (
             <RevealBlock className="cherry-wishes__ornaments" delay={0.2}>
+              {section.showDecorations && (
+                <img
+                  src="/illustrations/vintage-ornaments.jpg"
+                  alt=""
+                  className="cherry-ornaments-illus wl-illus-ornaments wl-ornament-vignette"
+                  loading="lazy"
+                  aria-hidden="true"
+                />
+              )}
               <InteractiveOrnaments hint={ornaments.hint} items={ornaments.items} />
             </RevealBlock>
           )}

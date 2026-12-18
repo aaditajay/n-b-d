@@ -1,6 +1,7 @@
 import type { SiteSection } from '../../types/content';
 import { FairyLights } from '../christmas/FairyLights';
 import { InteractiveGiftBox } from '../christmas/InteractiveGiftBox';
+import { PineGarlandFrame } from '../wonderland/PineGarlandFrame';
 import { BlockRenderer } from './BlockRenderer';
 import { RevealBlock } from './RevealBlock';
 
@@ -18,6 +19,7 @@ export function InsecuritiesSection({ section }: InsecuritiesSectionProps) {
       className={`xmas-section pine-section theme-${section.themePreset}`}
       aria-label={section.name}
     >
+      {section.showDecorations && <PineGarlandFrame tone="dark" showBows />}
       {section.showFairyLights && <FairyLights className="section-fairy-lights" />}
       {section.showDecorations && <div className="pine-section__glow" aria-hidden="true" />}
 
@@ -53,6 +55,15 @@ export function InsecuritiesSection({ section }: InsecuritiesSectionProps) {
                 noteTitle={gift.noteTitle}
                 noteBody={gift.noteBody}
               />
+              {section.showDecorations && (
+                <img
+                  src="/illustrations/gift-cluster.jpg"
+                  alt=""
+                  className="pine-gifts-accent wl-illus-gifts wl-mask-soft"
+                  loading="lazy"
+                  aria-hidden="true"
+                />
+              )}
             </RevealBlock>
           )}
         </div>

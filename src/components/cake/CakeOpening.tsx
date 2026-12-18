@@ -6,6 +6,8 @@ import { BirthdayCakeCanvas, type CakePhase } from './BirthdayCakeCanvas';
 import { CakeFallback } from './CakeFallback';
 import { WindOverlay } from './WindOverlay';
 import { FairyLights } from '../christmas/FairyLights';
+import { SantaSleighSky } from '../wonderland/SantaSleighSky';
+import { SparkleBurst } from '../wonderland/SparkleBurst';
 
 interface CakeOpeningProps {
   opening: SiteContent['opening'];
@@ -18,6 +20,7 @@ export function CakeOpening({ opening, onRevealComplete, reducedMotion }: CakeOp
   const [webglFailed, setWebglFailed] = useState(false);
   const [windActive, setWindActive] = useState(false);
   const [buttonDisabled, setButtonDisabled] = useState(false);
+  const [burstKey, setBurstKey] = useState(0);
   const timersRef = useRef<number[]>([]);
 
   const handleWebGLFailed = useCallback(() => {
@@ -57,6 +60,7 @@ export function CakeOpening({ opening, onRevealComplete, reducedMotion }: CakeOp
     timersRef.current.push(
       window.setTimeout(() => {
         setPhase('sliced');
+        setBurstKey((k) => k + 1);
       }, 1550)
     );
 
@@ -78,8 +82,24 @@ export function CakeOpening({ opening, onRevealComplete, reducedMotion }: CakeOp
       exit={{ opacity: 0, transition: { duration: 1.05, ease: [0.22, 1, 0.36, 1] } }}
     >
       <div className="cake-opening__atmosphere" aria-hidden="true" />
+      <SantaSleighSky showMoon showSanta={false} className="cake-opening__sky" />
+      <div className="cake-star-halo" aria-hidden="true" />
       {opening.showFairyLights && <FairyLights className="cake-opening__lights" />}
       <div className="cake-opening__grain" aria-hidden="true" />
+
+      {/* Illustrated flanking Christmas Eve trees */}
+      <img
+        src="/illustrations/christmas-tree.jpg"
+        alt=""
+        className="cake-wl-tree cake-wl-tree--left wl-illus-tree wl-mask-soft"
+        aria-hidden="true"
+      />
+      <img
+        src="/illustrations/christmas-tree.jpg"
+        alt=""
+        className="cake-wl-tree cake-wl-tree--right wl-illus-tree wl-mask-soft"
+        aria-hidden="true"
+      />
 
       <motion.header
         className="cake-opening__header"
@@ -116,6 +136,7 @@ export function CakeOpening({ opening, onRevealComplete, reducedMotion }: CakeOp
       </motion.header>
 
       <div className="cake-opening__stage">
+        <SparkleBurst triggerKey={burstKey} count={32} />
         {webglFailed ? (
           <CakeFallback phase={phase} />
         ) : (

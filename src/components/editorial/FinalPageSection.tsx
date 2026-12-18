@@ -1,6 +1,10 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import type { SiteContent } from '../../types/content';
-import { PhotoMaskReveal, RevealBlock } from './RevealBlock';
+import { SantaSleighSky } from '../wonderland/SantaSleighSky';
+import { HangingPhotoFrame } from '../wonderland/HangingPhotoFrame';
+import { SparkleBurst } from '../wonderland/SparkleBurst';
+import { RevealBlock } from './RevealBlock';
 
 interface FinalPageSectionProps {
   finalPage: SiteContent['finalPage'];
@@ -12,26 +16,37 @@ interface FinalPageSectionProps {
  * (default: "I Love You Kalyani!"). Nothing appears after it.
  */
 export function FinalPageSection({ finalPage }: FinalPageSectionProps) {
+  const [burstKey, setBurstKey] = useState(0);
+
   return (
     <section id="final-page" className="final-moment" aria-label="The Final Moment">
       <div className="final-moment__glow" aria-hidden="true" />
+      <SantaSleighSky showMoon showSanta={false} />
+
       <div className="final-moment__shell">
+        <SparkleBurst triggerKey={burstKey} count={30} />
+
         {finalPage.photo?.src && (
-          <PhotoMaskReveal className="final-moment__arch-wrap" delay={0.08}>
-            <div
-              className={`final-moment__arch ${
-                finalPage.showArchFrame === false ? 'is-rect' : ''
-              }`}
-            >
-              <img
+          <div className="final-moment__arch-wrap">
+            {finalPage.showArchFrame === false ? (
+              <div className="final-moment__arch is-rect">
+                <img
+                  src={finalPage.photo.src}
+                  alt={finalPage.photo.alt}
+                  style={{ objectPosition: finalPage.photo.focalPoint || '50% 26%' }}
+                  className="final-moment__img"
+                  loading="lazy"
+                />
+              </div>
+            ) : (
+              <HangingPhotoFrame
                 src={finalPage.photo.src}
                 alt={finalPage.photo.alt}
-                style={{ objectPosition: finalPage.photo.focalPoint || '50% 26%' }}
-                className="final-moment__img"
-                loading="lazy"
+                focalPoint={finalPage.photo.focalPoint || '50% 26%'}
+                variant="ornament"
               />
-            </div>
-          </PhotoMaskReveal>
+            )}
+          </div>
         )}
 
         {finalPage.wish && (
@@ -53,6 +68,7 @@ export function FinalPageSection({ finalPage }: FinalPageSectionProps) {
           className="final-moment__line"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
+          onViewportEnter={() => setBurstKey((k) => (k === 0 ? 1 : k))}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 1.25, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
         >

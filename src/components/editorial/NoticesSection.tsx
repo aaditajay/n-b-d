@@ -1,7 +1,9 @@
 import type { SiteSection } from '../../types/content';
 import { FairyLights } from '../christmas/FairyLights';
+import { HangingPhotoFrame } from '../wonderland/HangingPhotoFrame';
+import { HandArrow, HollySprig } from '../wonderland/WonderlandIcons';
 import { BlockRenderer } from './BlockRenderer';
-import { PhotoMaskReveal, RevealBlock } from './RevealBlock';
+import { RevealBlock } from './RevealBlock';
 
 interface NoticesSectionProps {
   section: SiteSection;
@@ -37,26 +39,35 @@ export function NoticesSection({ section }: NoticesSectionProps) {
               <p className="notices-intro">{section.lead}</p>
             </RevealBlock>
           )}
+          {section.showDecorations && (
+            <div className="notices-doodle-row">
+              <HollySprig />
+              <HandArrow />
+            </div>
+          )}
         </div>
 
         <div className={`notices-layout ${isReversed ? 'is-reversed' : ''}`}>
           {img && (
-            <PhotoMaskReveal className="notices-media">
-              <figure className="notices-figure">
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  style={{ objectPosition: img.focalPoint || '50% 30%' }}
-                  className="editorial-img"
-                  loading="lazy"
+            <div className="notices-media">
+              <svg className="scrapbook-wire-svg" viewBox="0 0 400 54" fill="none" aria-hidden="true">
+                <path
+                  d="M0 10 Q200 52 400 10"
+                  stroke="#9e1e3c"
+                  strokeWidth="1.8"
+                  strokeOpacity="0.45"
                 />
-                {img.caption && (
-                  <figcaption className="glass-surface glass-crystal notices-caption">
-                    {img.caption}
-                  </figcaption>
-                )}
-              </figure>
-            </PhotoMaskReveal>
+              </svg>
+              <HangingPhotoFrame
+                src={img.src}
+                alt={img.alt}
+                focalPoint={img.focalPoint}
+                variant="clip"
+                caption={img.caption}
+                sticker="kept this"
+                tilt="-2.4deg"
+              />
+            </div>
           )}
 
           <div>
