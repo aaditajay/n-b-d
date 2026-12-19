@@ -42,8 +42,15 @@ function fallbackAssetsList(): AssetFileInfo[] {
       modifiedAt: '',
     })),
     {
-      filename: 'reveal-web.jpg',
+      filename: 'reveal-macbook-web.jpg',
       src: REVEAL_BACKGROUND.src,
+      folder: 'BG' as const,
+      sizeBytes: 0,
+      modifiedAt: '',
+    },
+    {
+      filename: 'MacBook Pro 16_ - 1.png',
+      src: '/BG/MacBook%20Pro%2016_%20-%201.png',
       folder: 'BG' as const,
       sizeBytes: 0,
       modifiedAt: '',

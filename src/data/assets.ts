@@ -14,10 +14,10 @@ export interface PhotoAsset {
  * Original filenames in `public/images/` and `public/BG/` are preserved intact.
  */
 export const REVEAL_BACKGROUND = {
-  src: '/BG/reveal-web.jpg',
-  originalSrc: '/BG/snapshare_4d069ab5-7bf9-4aa3-af0b-4dd489f9f65e.jpg',
-  alt: 'Birthday celebration moment',
-  objectPosition: '50% 34%',
+  src: '/BG/reveal-macbook-web.jpg',
+  originalSrc: '/BG/MacBook%20Pro%2016_%20-%201.png',
+  alt: 'Kalyani smiling warmly in a close-up mirror selfie',
+  objectPosition: '42% 38%',
 } as const;
 
 export const PHOTOS = {
