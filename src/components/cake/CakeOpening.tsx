@@ -8,8 +8,6 @@ import { WindOverlay } from './WindOverlay';
 import { FairyLights } from '../christmas/FairyLights';
 import { SantaSleighSky } from '../wonderland/SantaSleighSky';
 import { SparkleBurst } from '../wonderland/SparkleBurst';
-import { LivingChristmasTree } from '../wonderland/LivingChristmasTree';
-import { SwingingEdgeBulbs } from '../wonderland/SwingingEdgeBulbs';
 import { AmbientBokeh } from '../wonderland/AmbientBokeh';
 
 interface CakeOpeningProps {
@@ -89,12 +87,7 @@ export function CakeOpening({ opening, onRevealComplete, reducedMotion }: CakeOp
       <SantaSleighSky showMoon showSanta={false} className="cake-opening__sky" />
       <div className="cake-star-halo" aria-hidden="true" />
       {opening.showFairyLights && <FairyLights className="cake-opening__lights" />}
-      <SwingingEdgeBulbs />
       <div className="cake-opening__grain" aria-hidden="true" />
-
-      {/* Living twinkling flanking Christmas Eve trees */}
-      <LivingChristmasTree className="cake-wl-tree cake-wl-tree--left" />
-      <LivingChristmasTree className="cake-wl-tree cake-wl-tree--right" />
 
       <motion.header
         className="cake-opening__header"

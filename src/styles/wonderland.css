@@ -859,6 +859,31 @@
 }
 
 /* ---------- Mobile Tuning ---------- */
+/* Remove scroll-heavy bokeh/sleigh blur overhead on touch screens */
+@media (max-width: 768px) {
+  .wl-bokeh-layer {
+    display: none;
+  }
+  .wl-sleigh-flight {
+    will-change: transform;
+  }
+  .wl-village-banner.is-rich {
+    height: 220px;
+  }
+  .wl-photo-ornament,
+  .wl-photo-vintage {
+    will-change: transform;
+  }
+}
+
+/* Also ensure .cake-opening button stays crystal Liquid Glass on mobile */
+@media (max-width: 768px) {
+  .glass-btn.blow-button {
+    backdrop-filter: blur(22px) saturate(195%) brightness(1.06);
+    -webkit-backdrop-filter: blur(22px) saturate(195%) brightness(1.06);
+  }
+}
+
 @media (max-width: 900px) {
   .cake-wl-tree {
     width: 118px;
@@ -1007,8 +1032,8 @@
   margin: 0 auto;
 }
 
-/* Final Moment flanking distant trees */
-.final-wl-tree {
+/* Final Moment flanking distant trees — keep higher specificity than .wl-living-tree */
+.wl-living-tree.final-wl-tree {
   position: absolute;
   bottom: 2%;
   width: clamp(130px, 20vw, 260px);
@@ -1016,11 +1041,11 @@
   z-index: 2;
 }
 
-.final-wl-tree--left {
+.wl-living-tree.final-wl-tree--left {
   left: clamp(-28px, 2vw, 44px);
 }
 
-.final-wl-tree--right {
+.wl-living-tree.final-wl-tree--right {
   right: clamp(-28px, 2vw, 44px);
   transform: scaleX(-1);
 }
@@ -1155,7 +1180,7 @@
   .wl-edge-bulbs {
     display: none;
   }
-  .final-wl-tree {
+  .wl-living-tree.final-wl-tree {
     width: 112px;
     opacity: 0.34;
   }

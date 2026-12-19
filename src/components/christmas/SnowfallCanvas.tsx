@@ -32,19 +32,27 @@ export function SnowfallCanvas({ reducedMotion = false, intensity = 'normal' }: 
     let width = window.innerWidth;
     let height = window.innerHeight;
 
-    const resize = () => {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
+    const resize = (force = false) => {
+      const nextW = window.innerWidth;
+      const nextH = window.innerHeight;
+      // Ignore tiny mobile URL-bar height changes so canvas doesn't flash/reallocate while scrolling!
+      if (!force && nextW === width && Math.abs(nextH - height) < 110) {
+        return;
+      }
+      width = nextW;
+      height = nextH;
+      const isMobile = width < 768;
+      const dpr = isMobile ? Math.min(window.devicePixelRatio || 1, 1.25) : Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    resize();
-    window.addEventListener('resize', resize);
+    resize(true);
+    const onResize = () => resize(false);
+    window.addEventListener('resize', onResize, { passive: true });
 
-    const baseCount = width < 640 ? 48 : 88;
-    const count = intensity === 'soft' ? Math.round(baseCount * 0.65) : baseCount;
+    const baseCount = width < 768 ? 36 : 82;
+    const count = intensity === 'soft' ? Math.round(baseCount * 0.62) : baseCount;
 
     const flakes: Flake[] = Array.from({ length: count }, (_, i) => {
       // Three depth layers: tiny distant, mid soft, larger foreground bokeh
@@ -76,7 +84,7 @@ export function SnowfallCanvas({ reducedMotion = false, intensity = 'normal' }: 
 
     if (reducedMotion) {
       renderStatic();
-      return () => window.removeEventListener('resize', resize);
+      return () => window.removeEventListener('resize', onResize);
     }
 
     let last = performance.now();
@@ -113,7 +121,7 @@ export function SnowfallCanvas({ reducedMotion = false, intensity = 'normal' }: 
 
     return () => {
       cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', onResize);
     };
   }, [reducedMotion, intensity]);
 

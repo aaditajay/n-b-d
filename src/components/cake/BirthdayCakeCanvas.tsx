@@ -120,10 +120,13 @@ export function BirthdayCakeCanvas({ phase, onWebGLFailed, reducedMotion = false
       return;
     }
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const isMobileViewport = window.innerWidth < 768;
+    const dpr = isMobileViewport
+      ? Math.min(window.devicePixelRatio || 1, 1.5)
+      : Math.min(window.devicePixelRatio || 1, 2);
     renderer.setPixelRatio(dpr);
     renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.enabled = !isMobileViewport;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.12;
