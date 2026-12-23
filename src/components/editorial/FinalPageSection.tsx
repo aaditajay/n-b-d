@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { Sparkles } from 'lucide-react';
 import type { SiteContent } from '../../types/content';
 import { SantaSleighSky } from '../wonderland/SantaSleighSky';
 import { HangingPhotoFrame } from '../wonderland/HangingPhotoFrame';
@@ -9,14 +10,14 @@ import { RevealBlock } from './RevealBlock';
 
 interface FinalPageSectionProps {
   finalPage: SiteContent['finalPage'];
+  onBiggerSurprise?: () => void;
 }
 
 /**
- * The final moment of the experience.
- * Strictly ends with the exact standalone visible line configured in `finalPage.finalLine`
- * (default: "I Love You Kalyani!"). Nothing appears after it.
+ * The final birthday moment ending with "I Love You Kalyani!",
+ * followed immediately by the subtle invitation to the cinematic /bigger-surprise reveal.
  */
-export function FinalPageSection({ finalPage }: FinalPageSectionProps) {
+export function FinalPageSection({ finalPage, onBiggerSurprise }: FinalPageSectionProps) {
   const [burstKey, setBurstKey] = useState(0);
 
   return (
@@ -80,6 +81,27 @@ export function FinalPageSection({ finalPage }: FinalPageSectionProps) {
         >
           {finalPage.finalLine}
         </motion.h2>
+
+        {onBiggerSurprise && (
+          <motion.div
+            className="bigger-surprise-invite"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 1.1, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <p className="bigger-surprise-invite__sub">Thought that was the end? Not quite.</p>
+            <button
+              type="button"
+              className="bigger-surprise-invite__btn"
+              onClick={onBiggerSurprise}
+            >
+              <span className="bigger-surprise-invite__glow" aria-hidden="true" />
+              <Sparkles size={15} strokeWidth={1.7} aria-hidden="true" />
+              <span>WAIT... THERE&apos;S A BIGGER SURPRISE</span>
+            </button>
+          </motion.div>
+        )}
       </div>
     </section>
   );

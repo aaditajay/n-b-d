@@ -34,6 +34,9 @@ export function ScrapbookSection({ section }: ScrapbookSectionProps) {
               <p className="scrapbook-intro">{section.lead}</p>
             </RevealBlock>
           )}
+          {section.blocks.length > 0 && (
+            <BlockRenderer blocks={section.blocks} className="scrapbook-prose" />
+          )}
         </div>
 
         {/* Wall of Memories Clothesline with wooden clips & fairy cord */}
@@ -76,10 +79,6 @@ export function ScrapbookSection({ section }: ScrapbookSectionProps) {
               ))}
             </div>
           </div>
-        )}
-
-        {section.blocks.length > 0 && (
-          <BlockRenderer blocks={section.blocks} className="section-extra-blocks" />
         )}
       </div>
     </section>

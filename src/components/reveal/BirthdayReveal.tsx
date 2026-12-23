@@ -84,14 +84,18 @@ export function BirthdayReveal({
           aria-hidden="true"
         />
 
-        <motion.p
+        <motion.div
           className="birthday-reveal__subline"
           initial={{ opacity: 0, y: 16 }}
           animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
           transition={{ duration: 0.95, delay: 1.05, ease: [0.22, 1, 0.36, 1] }}
         >
-          {reveal.subline}
-        </motion.p>
+          {reveal.subline.split(/\n{2,}/).map((para, idx) => (
+            <p key={idx} className="birthday-reveal__subline-p">
+              {para}
+            </p>
+          ))}
+        </motion.div>
       </motion.div>
 
       <motion.button

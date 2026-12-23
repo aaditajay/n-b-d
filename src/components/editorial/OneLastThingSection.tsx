@@ -22,7 +22,6 @@ export function OneLastThingSection({ section }: OneLastThingSectionProps) {
       className={`xmas-section last-letter-section theme-${section.themePreset}`}
       aria-label={section.name}
     >
-      {section.showDecorations && <PineGarlandFrame tone="dark" showBows />}
       {section.showFairyLights && <FairyLights className="section-fairy-lights" />}
       {section.showDecorations && (
         <>
@@ -102,7 +101,7 @@ export function OneLastThingSection({ section }: OneLastThingSectionProps) {
                 alt={img.alt}
                 focalPoint={img.focalPoint}
                 variant="vintage"
-                caption={img.caption || 'always worth keeping'}
+                caption={img.caption}
                 swingDelay={0.4}
               />
             </div>

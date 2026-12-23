@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, MotionConfig } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { DEFAULT_CONTENT } from './data/defaultContent';
 import { loadPublicContent } from './services/contentStore';
 import type { SiteContent } from './types/content';
@@ -24,10 +24,15 @@ function usePrefersReducedMotion(): boolean {
   return reduced;
 }
 
-export default function App() {
+interface AppProps {
+  onOpenBiggerSurprise?: () => void;
+}
+
+export default function App({ onOpenBiggerSurprise }: AppProps) {
   const [content, setContent] = useState<SiteContent>(DEFAULT_CONTENT);
   const [contentReady, setContentReady] = useState(false);
   const [cakeFinished, setCakeFinished] = useState(false);
+  const [fadingToSurprise, setFadingToSurprise] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
 
   const isDraftPreview =
@@ -76,6 +81,18 @@ export default function App() {
     setCakeFinished(true);
   }, []);
 
+  const handleBiggerSurpriseClick = useCallback(() => {
+    if (!onOpenBiggerSurprise || fadingToSurprise) return;
+    if (reducedMotion) {
+      onOpenBiggerSurprise();
+      return;
+    }
+    setFadingToSurprise(true);
+    window.setTimeout(() => {
+      onOpenBiggerSurprise();
+    }, 820);
+  }, [onOpenBiggerSurprise, fadingToSurprise, reducedMotion]);
+
   const handleScrollToMagazine = useCallback(() => {
     const firstEnabled = content.sections.find((s) => s.enabled);
     const targetId = firstEnabled?.id ?? 'final-page';
@@ -123,9 +140,24 @@ export default function App() {
             {content.sections.map((section) => (
               <SectionRenderer key={section.id} section={section} />
             ))}
-            <FinalPageSection finalPage={content.finalPage} />
+            <FinalPageSection
+              finalPage={content.finalPage}
+              onBiggerSurprise={onOpenBiggerSurprise ? handleBiggerSurpriseClick : undefined}
+            />
           </div>
         </main>
+
+        <AnimatePresence>
+          {fadingToSurprise && (
+            <motion.div
+              className="surprise-fade-curtain"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.78, ease: [0.22, 1, 0.36, 1] }}
+              aria-hidden="true"
+            />
+          )}
+        </AnimatePresence>
       </div>
     </MotionConfig>
   );

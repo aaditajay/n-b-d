@@ -67,18 +67,16 @@ export function NoticesSection({ section }: NoticesSectionProps) {
                 focalPoint={img.focalPoint}
                 variant="clip"
                 caption={img.caption}
-                sticker="kept this"
                 tilt="-2.4deg"
               />
-              {section.showDecorations && (
-                <div className="glass-surface glass-pink wl-pinned-note">
-                  <span>p.s. yes, I still smile every time I see this one.</span>
-                </div>
-              )}
             </div>
           )}
 
           <div>
+            {section.blocks.length > 0 && (
+              <BlockRenderer blocks={section.blocks} className="notices-prose" />
+            )}
+
             {cards.length > 0 && (
               <div className="notices-cards">
                 {cards.map((card, idx) => (
@@ -94,10 +92,6 @@ export function NoticesSection({ section }: NoticesSectionProps) {
                   </RevealBlock>
                 ))}
               </div>
-            )}
-
-            {section.blocks.length > 0 && (
-              <BlockRenderer blocks={section.blocks} className="section-extra-blocks" />
             )}
           </div>
         </div>

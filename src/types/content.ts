@@ -24,6 +24,7 @@ export type SectionType =
   | 'christmasEve'
   | 'wishForYou'
   | 'oneLastThing'
+  | 'presents'
   | 'custom';
 
 export type ContentBlockType = 'paragraph' | 'quote' | 'note' | 'heading';
@@ -104,6 +105,18 @@ export interface LetterContent {
   alignment: 'left' | 'center' | 'right';
 }
 
+export interface PresentItem {
+  id: string;
+  label: string;
+  title: string;
+  body: string;
+  accent?: 'rose' | 'gold' | 'cherry' | 'pine' | 'plum';
+}
+
+export interface PresentsContent {
+  items: PresentItem[];
+}
+
 export interface SiteSection {
   id: string;
   type: SectionType;
@@ -125,6 +138,7 @@ export interface SiteSection {
   giftBox?: GiftBoxContent;
   ornaments?: OrnamentsContent;
   snowGlobe?: SnowGlobeContent;
+  presents?: PresentsContent;
   letter?: LetterContent;
 }
 
@@ -151,6 +165,7 @@ export interface SiteContent {
     prompt: string;
     buttonLabel: string;
     buttonDoneLabel: string;
+    buttonHint?: string;
     afterWishHint: string;
     showFairyLights: boolean;
     snowIntensity: SnowIntensity;

@@ -165,7 +165,7 @@ export function CakeOpening({ opening, onRevealComplete, reducedMotion }: CakeOp
             animate={{ opacity: 0.65 }}
             transition={{ delay: 1.2, duration: 0.9 }}
           >
-            Tap when you are ready
+            {opening.buttonHint || "Make a wish. And don't overthink this one."}
           </motion.span>
         )}
       </motion.div>

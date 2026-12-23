@@ -1192,3 +1192,285 @@
     opacity: 0.45;
   }
 }
+
+/* ==========================================================================
+   APPROVED CONTENT ADDITIONS: Multi-paragraph reveal, Presents, Bigger Surprise
+   ========================================================================== */
+
+.birthday-reveal__subline-p {
+  margin: 0;
+}
+
+.birthday-reveal__subline-p + .birthday-reveal__subline-p {
+  margin-top: 0.65rem;
+}
+
+.notices-prose,
+.scrapbook-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.scrapbook-prose {
+  max-width: 68ch;
+  margin-top: 1rem;
+}
+
+.scrapbook-section .polaroid-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .scrapbook-section .polaroid-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .scrapbook-section .polaroid-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Section 13: A Few Little Presents */
+.presents-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.presents-header {
+  max-width: 62ch;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.presents-intro {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.presents-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.15rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(245, 223, 184, 0.14);
+  border: 1px solid rgba(245, 223, 184, 0.34);
+  color: var(--gold-soft);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.presents-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+  align-items: stretch;
+}
+
+.present-slot {
+  display: flex;
+}
+
+.present-card {
+  width: 100%;
+  text-align: left;
+  border-radius: 22px;
+  padding: 1.5rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  cursor: pointer;
+  border: 1px solid rgba(245, 223, 184, 0.28);
+  transition: transform 0.3s var(--ease-editorial), border-color 0.3s ease, box-shadow 0.3s ease;
+  color: var(--cream);
+}
+
+.present-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 223, 184, 0.58);
+  box-shadow: 0 18px 36px rgba(6, 16, 12, 0.35);
+}
+
+.present-card.is-open {
+  color: var(--ink-dark);
+  border-color: rgba(158, 30, 60, 0.22);
+}
+
+.present-card__top {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.present-card__ribbon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(245, 223, 184, 0.18);
+  color: var(--gold-soft);
+  flex-shrink: 0;
+}
+
+.present-card.is-open .present-card__ribbon {
+  background: rgba(158, 30, 60, 0.12);
+  color: var(--cherry);
+}
+
+.present-card__label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(245, 223, 184, 0.86);
+}
+
+.present-card.is-open .present-card__label {
+  color: var(--cherry);
+}
+
+.present-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.2vw, 1.8rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--cream);
+}
+
+.present-card.is-open .present-card__title {
+  color: var(--ink-dark);
+}
+
+.present-card__cta {
+  margin-top: auto;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(245, 223, 184, 0.72);
+  padding-top: 0.35rem;
+}
+
+.present-card__body {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.55;
+  color: var(--ink-body);
+}
+
+/* Part 2: Bigger Surprise Invitation Button after "I Love You Kalyani!" */
+.bigger-surprise-invite {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  z-index: 6;
+}
+
+.bigger-surprise-invite__sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.05rem, 2vw, 1.28rem);
+  color: rgba(255, 244, 236, 0.78);
+  letter-spacing: 0.02em;
+}
+
+.bigger-surprise-invite__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem 2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 223, 184, 0.58);
+  background: linear-gradient(
+    135deg,
+    rgba(158, 30, 60, 0.55) 0%,
+    rgba(74, 14, 33, 0.72) 100%
+  );
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  color: #fff6f1;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.42),
+    0 0 26px rgba(232, 199, 147, 0.2);
+  transition: transform 0.3s var(--ease-editorial), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bigger-surprise-invite__btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  border-color: rgba(245, 223, 184, 0.95);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.5),
+    0 0 42px rgba(245, 223, 184, 0.38);
+}
+
+.bigger-surprise-invite__btn:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 4px;
+}
+
+.bigger-surprise-invite__glow {
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(245, 223, 184, 0.26) 0%,
+    transparent 60%
+  );
+  opacity: 0.6;
+  pointer-events: none;
+  animation: bsInvitePulse 3.2s ease-in-out infinite;
+}
+
+@keyframes bsInvitePulse {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.85;
+  }
+}
+
+/* Smooth fade-to-black curtain before navigating to /bigger-surprise */
+.surprise-fade-curtain {
+  position: fixed;
+  inset: 0;
+  background: #000000;
+  z-index: 99999;
+  pointer-events: all;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bigger-surprise-invite__glow {
+    animation: none;
+  }
+}

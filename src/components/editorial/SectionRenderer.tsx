@@ -8,6 +8,7 @@ import { WishesSection } from './WishesSection';
 import { ChristmasEveSection } from './ChristmasEveSection';
 import { WishForYouSection } from './WishForYouSection';
 import { OneLastThingSection } from './OneLastThingSection';
+import { PresentsSection } from './PresentsSection';
 import { CustomSection } from './CustomSection';
 
 interface SectionRendererProps {
@@ -36,6 +37,8 @@ export function SectionRenderer({ section }: SectionRendererProps) {
       return <WishForYouSection section={section} />;
     case 'oneLastThing':
       return <OneLastThingSection section={section} />;
+    case 'presents':
+      return <PresentsSection section={section} />;
     case 'custom':
     default:
       return <CustomSection section={section} />;
